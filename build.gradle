@@ -19,6 +19,10 @@ group = mod_group_id
 
 repositories {
     mavenLocal()
+
+    flatDir {
+        dirs 'lib'
+    }
 }
 
 base {
@@ -118,6 +122,9 @@ obfuscation {
 dependencies {
     // If you wish to declare dependencies against mods, make sure to use the 'mod*' configurations so that they're remapped.
 	// See https://github.com/neoforged/ModDevGradle/blob/main/LEGACY.md#remapping-mod-dependencies for more information.
+
+    modCompileOnly 'blank:ModernUI-Forge-1.20.1:3.12.0.1:universal'
+    modLocalRuntime 'blank:ModernUI-Forge-1.20.1:3.12.0.1:universal'
 	
     // Example optional mod dependency with JEI
     // The JEI API is declared for compile time use, while the full JEI artifact is used at runtime
@@ -142,10 +149,7 @@ dependencies {
     // http://www.gradle.org/docs/current/userguide/dependency_management.html
 }
 
-// Uncomment the lines below if you wish to configure mixin. The mixin file should be named modid.mixins.json.
-/*
 mixin {
-    add sourceSets.main, "${mod_id}.refmap.json"
     config "${mod_id}.mixins.json"
 }
 
@@ -158,7 +162,6 @@ jar {
             "MixinConfigs": "${mod_id}.mixins.json"
     ])
 }
-*/
 
 // This block of code expands all declared replace properties in the specified resource targets.
 // A missing property will result in an error. Properties are expanded using ${} Groovy notation.
