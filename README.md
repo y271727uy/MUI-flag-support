@@ -34,6 +34,6 @@ flags = [
 另外，单个 regional indicator 图片和组合国旗图片不是一回事。Modern UI 可能已经有这些文件：
 1f1ed.png
 1f1f0.png
-但这只能让它显示两个单独的 regional indicator，也就是类似 HK。 如果想显示成完整的香港旗，需要的是：
+但这只能让它显示两个单独的 regional indicator，也就是类似 HK。 如果想显示成完整的香港特别行政区旗，需要的是：
 1f1ed_1f1f0.png
 简单来说：TOML 配置里写什么，资源包里就要有同名的 72x72 PNG。两边对上，Modern UI 才能把两个 regional indicator 合成一面真正的国旗。
